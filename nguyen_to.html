@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thông tin các nguyên tố hóa học</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .element { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        .element h2 { margin-top: 0; }
+        button { padding: 8px 12px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Thông tin các nguyên tố hóa học</h1>
+    <div id="elements-container"></div>
+
+    <script>
+        // Danh sách nguyên tố (có thể mở rộng)
+        const elements = [
+            {
+                name: "Hydro",
+                symbol: "H",
+                applications: ["Sản xuất amoniac", "Nhiên liệu tên lửa", "Điện phân nước"],
+                equations: ["2H2 + O2 → 2H2O", "N2 + 3H2 → 2NH3"],
+                pronunciation: "Hydro"
+            },
+            {
+                name: "Oxy",
+                symbol: "O",
+                applications: ["Hô hấp của sinh vật", "Sản xuất thép", "Y tế"],
+                equations: ["2H2 + O2 → 2H2O", "CH4 + 2O2 → CO2 + 2H2O"],
+                pronunciation: "Oxy"
+            },
+            {
+                name: "Nitơ",
+                symbol: "N",
+                applications: ["Sản xuất amoniac", "Bảo quản thực phẩm", "Phân bón"],
+                equations: ["N2 + 3H2 → 2NH3"],
+                pronunciation: "Nitơ"
+            }
+        ];
+
+        const container = document.getElementById("elements-container");
+
+        elements.forEach(el => {
+            const div = document.createElement("div");
+            div.className = "element";
+
+            div.innerHTML = `
+                <h2>${el.name} (${el.symbol})</h2>
+                <h3>Ứng dụng</h3>
+                <ul>${el.applications.map(a => `<li>${a}</li>`).join('')}</ul>
+                <h3>Phương trình phổ biến</h3>
+                <p>${el.equations.join('<br>')}</p>
+                <h3>Cách phát âm</h3>
+                <p id="pronunciation-${el.symbol}">${el.pronunciation}</p>
+                <button onclick="speak('${el.symbol}')">🔊 Phát âm</button>
+            `;
+
+            container.appendChild(div);
+        });
+
+        function speak(symbol) {
+            const text = document.getElementById(`pronunciation-${symbol}`).innerText;
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = "vi-VN"; // Hoặc "en-US" nếu muốn giọng Anh
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+</html>
